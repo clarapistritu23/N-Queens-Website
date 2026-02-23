@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema Damelor (N-Queens) - Interactiv</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h5>Problema Damelor(Reginelor)</h5>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Problema Damelor</a></li>
+            <li><a href="implementare.html">Implementare</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+            <li><a href="interactiv.html" class="active">Interactiv</a></li>
+            <li><a href="joc.html">Joc</a></li>
+            <li><a href="test.html">Test</a></li>
+            <li><a href="statistici.html">Statistici</a></li>
+        </ul>
+    </nav>
+
+    <h1 class="interactive-title">Problema Damelor (Backtracking)</h1>
+
+    <div class="controls">
+        <label for="n-input">Dimensiunea tablei (N): </label>
+        <input type="number" id="n-input" value="4" min="4" max="9">
+        <button id="start-button">Găsește Toate Soluțiile</button>
+    </div>
+
+    <div id="status">
+        Alege N și apasă găsește toate soluțiile.
+    </div>
+
+    <div id="solutions-gallery">
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

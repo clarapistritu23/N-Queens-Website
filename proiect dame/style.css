@@ -1,0 +1,373 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #E0D8C0; 
+}
+
+header {
+    background-color: #f0ede6;
+    background-image: url('fundal-numere.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    padding: 20px 10px 10px 10px;
+}
+
+h5 {
+    color:#613715;
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+nav {
+    width: 100%;
+    background-color: #b58863; 
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+nav li a:hover {
+    background-color: #c4ac87; 
+}
+
+nav li a.active {
+    background-color: rgb(150, 125, 88); 
+    color: white;
+}
+
+.page-content {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+}
+
+.page-content h1, .page-content h2 {
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 5px;
+}
+
+.page-content ul, .page-content ol {
+    margin-left: 20px;
+}
+
+.code-block {
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    overflow-x: auto;
+    font-family: Consolas, 'Courier New', monospace;
+    line-height: 1.4;
+}
+
+h1.interactive-title, .controls, #status {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+.controls label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.controls input[type="number"] {
+    width: 60px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.controls button {
+    padding: 6px 12px;
+    background-color: #a18858;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.controls button:hover {
+    background-color: #a18858;
+}
+
+.controls button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+#status {
+    font-size: 1.1em;
+    font-style: italic;
+    color: #555;
+    min-height: 1.2em;
+}
+
+#solutions-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.solution-wrapper {
+    text-align: center;
+}
+
+.solution-wrapper h3 {
+    margin: 5px 0 10px 0;
+    font-weight: normal;
+    font-size: 1.1em;
+    color: #444;
+}
+
+.solution-board {
+    max-width: 300px; 
+    width: 90vw; 
+    aspect-ratio: 1 / 1; 
+    border: 2px solid #333;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    display: grid;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.solution-board .cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px; /*dimensiunea reginei*/
+}
+
+.solution-board .cell.white {
+    background-color: #f0d9b5;
+}
+
+.solution-board .cell.black {
+    background-color: #b58863;
+}
+
+.solution-board .queen {
+    color: #222;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.7);
+}
+
+.video-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-top: 56.25%;
+    margin-top: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+#interactive-board {
+    width: 300px !important;   /*fortam dimensiunile*/  
+    height: 300px !important;     
+    max-width: none !important;   
+    
+    margin: 20px auto;
+    border: 5px solid #5D4037;
+    cursor: pointer;
+    display: grid;
+    
+    
+    aspect-ratio: 1 / 1; 
+}
+
+#interactive-board .cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-size: 2.5rem;
+}
+
+/*folosim !important pentru a suprascrie culorile alb/negru ale tablei*/
+.conflict {
+    background-color: #ff5252 !important; 
+}
+
+/*status: succes*/
+.msg-success { 
+    color: #2e7d32; 
+    font-weight: bold; 
+}
+
+/*status:eroare*/
+.msg-error { 
+    color: #c62828;
+    font-weight: bold; 
+}
+/*status:warning*/
+.msg-warning {
+    color: #e65100;
+    font-weight: bold;
+}
+
+ .container-center {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- ECRANUL DE START --- */
+#start-screen {
+            text-align: center;
+            color: #562b07;
+            background:#b58863;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(66, 47, 7, 0.1);
+            margin-top: 30px;
+        }
+
+.start-btn {
+            background-color: #46340d; 
+            color: white;
+            font-size: 1.5rem;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+.start-btn:hover {
+            background-color: #75623a;
+            transform: scale(1.05);
+        }
+
+        /* --- INTERFAȚA QUIZ (Ascunsă inițial) --- */
+ #quiz-interface {
+            display: none; /* Secretul: Ascuns până la apăsarea butonului */
+        }
+
+.timer-container {
+            text-align: right;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #9b1e1a;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            float: right;
+        }
+
+.quiz-container {
+            clear: both;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+.question-container h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+.options label {
+            display: block;
+            margin: 12px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+.options label:hover {
+            background-color: #e2e6ea;
+            border-color: #adb5bd;
+        }
+
+.options input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+#submit-btn {
+            background-color: #f1850a;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+#submit-btn:hover {
+            background-color: #fda846;
+        }
+
+        /* Rezultate */
+#results {
+            display: none;
+            margin-top: 20px;
+        }
+.result-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+.correct { color: #28a745; font-weight: bold; }
+.wrong { color: #dc3545; font-weight: bold; }
+.missed { color: #ffc107; font-weight: bold; }

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema Damelor </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h5>Problema Damelor(Reginelor)</h5>
+    </header>
+        <nav>
+             <ul>
+                <li><a href="index.html" class="active">Problema Damelor</a></li>
+                <li><a href="implementare.html">Implementare</a></li>
+                <li><a href="tutorial.html">Tutorial</a></li>
+                <li><a href="interactiv.html">Interactiv</a></li>
+                <li><a href="joc.html">Joc</a></li>
+                <li><a href="test.html">Test</a></li>
+                <li><a href="statistici.html">Statistici</a></li>
+                
+            </ul>
+        </nav>
+    <div class="page-content">
+        <h1>Ce este Problema Damelor (N-Queens)?</h1>
+        
+        <p>Problema celor N dame este o problemă clasică de combinatorică și informatică. Obiectivul este de a plasa <b>N</b> dame de șah pe o tablă de șah de <b>N x N</b> pătrate, astfel încât niciuna dintre ele să nu se poată ataca reciproc.</p>
+
+        <h2>Regulile de atac</h2>
+        <p>O damă (regină) în șah poate ataca orice piesă aflată pe aceeași:</p>
+        <ul>
+            <li><b>Linie:</b> Orizontal</li>
+            <li><b>Coloană:</b> Vertical</li>
+            <li><b>Diagonală:</b> Pe ambele direcții</li>
+        </ul>
+        <p>Prin urmare, pentru a rezolva problema, trebuie să găsim o aranjare a celor N dame în care <b>nu există două dame pe aceeași linie, coloană sau diagonală</b>.</p>
+        
+        
+
+        <h2>Cum funcționează rezolvarea (Backtracking)</h2>
+        <p>Această problemă este un exemplu perfect pentru utilizarea algoritmului de <b>backtracking</b> (căutare cu revenire).</p>
+        <p>Algoritmul funcționează recursiv, încercând să plaseze câte o damă pe fiecare linie (sau coloană), pe rând:</p>
+        
+        <ol>
+            <li><b>Începem cu prima linie (sau coloană):</b> Încearcă să plasezi o damă în prima poziție (ex: linia 1, coloana 1).</li>
+            <li><b>Verificăm siguranța:</b> Verificăm dacă această poziție este sigură (adică nu este atacată de nicio altă damă plasată anterior).</li>
+            <li>
+                <b>Dacă este sigură:</b>
+                <ul>
+                    <li>Plasează dama.</li>
+                    <li>Trecem recursiv la linia următoare (linia 2) și reluam procesul.</li>
+                </ul>
+            </li>
+            <li>
+                <b>Dacă NU este sigură (sau dacă apelul recursiv eșuează):</b>
+                <ul>
+                    <li>Mută dama pe următoarea coloană de pe linia curentă (ex: linia 1, coloana 2).</li>
+                    <li>Dacă ai încercat toate coloanele de pe linia curentă și niciuna nu a dus la o soluție, înseamnă că te-ai blocat.</li>
+                </ul>
+            </li>
+            <li>
+                <b>Backtrack (Revenire):</b>
+                <ul>
+                    <li>Dacă te-ai blocat (ai epuizat toate coloanele de pe linia curentă), <b>revino</b> la linia anterioară (linia 0) și mută dama de acolo pe următoarea ei poziție validă.</li>
+                    <li>Acesta este pasul de "backtracking": te întorci pe calea pe care ai venit și încerci o altă variantă.</li>
+                </ul>
+            </li>
+            <li><b>Soluție găsită:</b> Dacă ai reușit să plasezi o damă pe ultima linie, ai găsit o soluție validă.</li>
+        </ol>
+
+        <h2>Calcularea Soluțiilor</h2>
+        <p>Pentru o tablă de <b>NxN</b>, numărul total de soluții variază. De exemplu:</p>
+        <ul>
+            <li><b>N=4:</b> 2 soluții</li>
+            <li><b>N=5:</b> 10 soluții</li>
+            <li><b>N=6:</b> 4 soluții</li>
+            <li><b>N=7:</b> 40 soluții</li>
+            <li><b>N=8:</b> 92 soluții</li>
+        </ul>
+        <p>Vizualizatorul nostru interactiv (pe care îl poți accesa din meniu) îți va arăta prima soluție pe care o găsește algoritmul.</p>
+    </div>
+
+</body>
+</html>

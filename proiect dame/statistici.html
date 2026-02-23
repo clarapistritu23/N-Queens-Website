@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistici - Problema Damelor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <h5>Problema Damelor (Reginelor)</h5>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Problema Damelor</a></li>
+            <li><a href="implementare.html">Implementare</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+            <li><a href="interactiv.html">Interactiv</a></li>
+            <li><a href="joc.html">Joc</a></li>
+            <li><a href="test.html">Test</a></li>
+            <li><a href="statistici.html" class="active">Statistici</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-content">
+        <h1>Statistici: Creșterea Complexității</h1>
+        <p>Problema damelor devine mult mai grea pe măsură ce tabla crește. Graficul de mai jos arată relația dintre dimensiunea tablei (N) și numărul total de soluții posibile.</p>
+
+        <div style="position: relative; height:60vh; width:80vw; margin: 0 auto;">
+            <canvas id="myChart"></canvas>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>Observații:</h3>
+            <ul>
+                <li>Pentru <strong>N=4</strong>, avem doar 2 soluții.</li>
+                <li>Pentru <strong>N=8</strong> (tabla clasică), numărul crește la 92.</li>
+                <li>Pentru <strong>N=12</strong>, numărul explodează la 14.200 de soluții!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+
+        const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['4x4', '5x5', '6x6', '7x7', '8x8', '9x9', '10x10', '11x11', '12x12'],
+                datasets: [{
+                    label: 'Număr de Soluții Găsite',
+                    data: [2, 10, 4, 40, 92, 352, 724, 2680, 14200],
+                    backgroundColor: 'rgba(181, 136, 99, 0.4)', 
+                    borderColor: '#613715',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#613715',
+                    pointRadius: 5,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

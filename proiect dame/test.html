@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joc - Problema Damelor</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #E0D8C0;
+        }
+        #results {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h5>Problema Damelor (Reginelor)</h5>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Problema Damelor</a></li>
+            <li><a href="implementare.html">Implementare</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+            <li><a href="interactiv.html">Interactiv</a></li>
+            <li><a href="joc.html">Joc</a></li>
+            <li><a href="test.html" class="active">Test</a></li>
+            <li><a href="statistici.html">Statistici</a></li>
+        </ul>
+    </nav>
+
+    <div class="container-center">
+        
+        <div id="start-screen">
+            <h1 class="interactive-title">Testarea cunoștințelor!</h1>
+            <p>Acest test conține 6 întrebări (teoretice și practice).</p>
+            <p>Ai la dispoziție <strong>5 minute</strong> pentru fiecare întrebare.</p>
+            <p>Succes!</p>
+            <button class="start-btn" onclick="startQuiz()">ÎNCEPE TESTUL</button>
+        </div>
+
+        <div id="quiz-interface" style="display: none;">
+            <div class="quiz-container">
+                <div id="timer-box" class="timer-container" style="text-align: right; margin-bottom: 10px; color: red; font-weight: bold;">
+                    Timp rămas: <span id="time-display">05:00</span>
+                </div>
+                
+                <div id="quiz"></div>
+                <button id="submit-btn">Confirmă și Următoarea</button>
+                <div id="results"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const myQuestions = [
+            {
+                question: "1. Care este obiectivul principal în problema celor N dame?",
+                answers: { a: "Plasarea a N dame pe o tablă NxN astfel încât să ocupe toate colțurile.", b: "Plasarea a N dame pe o tablă NxN astfel încât niciuna să nu atace alta.", c: "Plasarea a cât mai multe dame posibil pe o tablă NxN." },
+                correctAnswer: "b",
+                explanation: "Damele nu trebuie să se afle pe aceeași linie, coloană sau diagonală."
+            },
+            {
+                question: "2. Ce tehnică de programare este cel mai des utilizată pentru a rezolva problema damelor?",
+                answers: { a: "Greedy", b: "Programare Dinamică", c: "Backtracking" },
+                correctAnswer: "c",
+                explanation: "Backtracking-ul permite explorarea tuturor posibilităților."
+            },
+            {
+                question: "3. (Practic) Dacă avem o damă la poziția (1, 1), unde NU putem plasa o a doua damă?",
+                answers: { a: "La poziția (2, 3)", b: "La poziția (3, 2)", c: "La poziția (2, 2)" },
+                correctAnswer: "c",
+                explanation: "Poziția (2, 2) se află pe aceeași diagonală principală cu (1, 1)."
+            },
+            {
+                question: "4. Care este complexitatea temporală a algoritmului clasic de Backtracking pentru N dame?",
+                answers: { a: "O(N^2)", b: "O(N!)", c: "O(log N)" },
+                correctAnswer: "b",
+                explanation: "Deoarece numărul posibilităților crește factorial odată cu dimensiunea tablei."
+            },
+            {
+                question: "5. (Practic) Vectorul soluție v = [2, 4, 1, 3] pentru o tablă 4x4 înseamnă că:",
+                answers: { a: "Pe prima linie dama e pe col 2, pe a doua linie e pe col 4, etc.", b: "Avem 2 dame pe linia 1, 4 dame pe linia 2, etc.", c: "Acesta nu este un format valid de stocare." },
+                correctAnswer: "a",
+                explanation: "În implementarea clasică, indicele vectorului reprezintă linia, iar valoarea reprezintă coloana."
+            },
+            {
+                question: "6. Câte soluții distincte există pentru o tablă standard de șah (8x8)?",
+                answers: { a: "12", b: "92", c: "8" },
+                correctAnswer: "b",
+                explanation: "Există exact 92 de soluții distincte pentru problema celor 8 dame."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        const TIME_LIMIT = 5 * 60; 
+        let timeLeft = TIME_LIMIT;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizInterface = document.getElementById('quiz-interface');
+        const quizContainer = document.getElementById('quiz');
+        const resultsContainer = document.getElementById('results');
+        const submitButton = document.getElementById('submit-btn');
+        const timeDisplay = document.getElementById('time-display');
+        const timerBox = document.getElementById('timer-box');
+
+        function startQuiz() {
+            startScreen.style.display = 'none';
+            quizInterface.style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= myQuestions.length) {
+                showFinalResults();
+                return;
+            }
+
+            resetTimer();
+
+            const currentQuestion = myQuestions[currentQuestionIndex];
+            const answers = [];
+
+            for(letter in currentQuestion.answers){
+                answers.push(
+                    `<label>
+                        <input type="radio" name="answer" value="${letter}">
+                        <b>${letter.toUpperCase()})</b> ${currentQuestion.answers[letter]}
+                    </label>`
+                );
+            }
+
+            quizContainer.innerHTML = `
+                <div class="question-container">
+                    <h3>Întrebarea ${currentQuestionIndex + 1} / ${myQuestions.length}</h3>
+                    <p style="font-size:1.2em">${currentQuestion.question}</p>
+                    <div class="options">${answers.join('')}</div>
+                </div>
+            `;
+            
+            const existingTimer = document.getElementById('timer-box');
+            if(existingTimer) {
+                quizContainer.insertBefore(existingTimer, quizContainer.firstChild);
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timeDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    saveAnswer(null);
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeLeft = TIME_LIMIT;
+            timeDisplay.textContent = "05:00";
+            startTimer();
+        }
+
+        function handleNextButton() {
+            const selector = `input[name=answer]:checked`;
+            const selectedOption = document.querySelector(selector);
+            const answerValue = selectedOption ? selectedOption.value : null;
+
+            saveAnswer(answerValue);
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function saveAnswer(answer) {
+            userAnswers.push({
+                questionIndex: currentQuestionIndex,
+                userChoice: answer,
+                isCorrect: answer === myQuestions[currentQuestionIndex].correctAnswer
+            });
+        }
+
+        function showFinalResults() {
+            quizContainer.innerHTML = ""; 
+            
+            let numCorrect = userAnswers.filter(a => a.isCorrect).length;
+            let resultsHTML = `<h2>Rezultate Finale: ${numCorrect} / ${myQuestions.length}</h2>`;
+            
+            userAnswers.forEach((record, index) => {
+                const q = myQuestions[index];
+                let statusText = "";
+                let colorStyle = "";
+
+                if (record.userChoice === null) {
+                    statusText = "Timp expirat / Necompletat";
+                    colorStyle = "color: orange";
+                } else if (record.isCorrect) {
+                    statusText = "Corect";
+                    colorStyle = "color: green";
+                } else {
+                    statusText = "Greșit";
+                    colorStyle = "color: red";
+                }
+
+                resultsHTML += `
+                    <div class="result-item" style="border-bottom:1px solid #ccc; padding:10px 0;">
+                        <p><strong>${index+1}. ${q.question}</strong></p>
+                        <p>Răspunsul tău: <span style="${colorStyle}">${record.userChoice ? record.userChoice.toUpperCase() : "-"} (${statusText})</span></p>
+                        ${!record.isCorrect ? `<p style="color:green">Răspuns corect: <strong>${q.correctAnswer.toUpperCase()}</strong> - ${q.answers[q.correctAnswer]}</p>` : ''}
+                        <p style="color:#666; font-style:italic;">Explicație: ${q.explanation}</p>
+                    </div>
+                `;
+            });
+
+            resultsHTML += `<div style="text-align:center; margin-top:20px;"><button class="start-btn" onclick="location.reload()">Reia Testul</button></div>`;
+
+            resultsContainer.innerHTML = resultsHTML;
+            resultsContainer.style.display = 'block';
+            quizContainer.appendChild(resultsContainer);
+        }
+
+        submitButton.addEventListener('click', handleNextButton);
+
+    </script>
+</body>
+</html>

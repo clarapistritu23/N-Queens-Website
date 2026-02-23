@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joc - Problema Damelor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h5>Problema Damelor(Reginelor)</h5>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Problema Damelor</a></li>
+            <li><a href="implementare.html">Implementare</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+            <li><a href="interactiv.html">Interactiv</a></li>
+            <li><a href="joc.html" class="active">Joc</a></li>
+            <li><a href="test.html">Test</a></li>
+            <li><a href="statistici.html">Statistici</a></li>
+        </ul>
+    </nav>
+
+    <h1 class="interactive-title">Joc - Găsește Soluția!</h1>
+
+    <div class="controls">
+        <label for="n-input">Dimensiunea tablei (N): </label>
+        <input type="number" id="n-input" value="4" min="4" max="10">
+        <button onclick="initGame()">Start Joc Nou</button>
+    </div>
+
+    <div id="status">
+        Alege N, apasă Start și plasează reginele pe tablă.
+    </div>
+
+    <div id="game-container" style="display: flex; justify-content: center; padding-bottom: 50px;"></div>
+
+    <script>
+        let N = 4;
+        let queens = []; 
+        
+        //stocam solutiile gasite deja
+        let foundSolutions = new Set(); 
+
+        //nr total de solutii pentru n 
+        const totalSolutionsMap = {
+            4: 2,
+            5: 10,
+            6: 4,
+            7: 40,
+            8: 92,
+            9: 352,
+            10: 724,
+            11: 2680,
+            12: 14200
+        };
+
+        function initGame() {
+            const inputVal = document.getElementById('n-input').value;
+            N = parseInt(inputVal);
+
+            if (N < 4 || N > 12) {
+                updateStatus("Te rugam alege N între 4 și 12.", "msg-error");
+                return;
+            }
+
+            //resetarea jocului
+            queens = []; 
+            foundSolutions.clear(); // uitam solutiile vechi
+            drawBoard();
+            updateScoreStatus();
+        }
+
+        function drawBoard() {
+            const container = document.getElementById('game-container');
+            container.innerHTML = ''; 
+
+            const board = document.createElement('div');
+            board.className = 'solution-board'; 
+            board.id = 'interactive-board'; 
+
+            board.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+            board.style.gridTemplateRows = `repeat(${N}, 1fr)`;
+
+            for (let r = 0; r < N; r++) {
+                for (let c = 0; c < N; c++) {
+                    const cell = document.createElement('div');
+                    
+                    cell.classList.add('cell');
+                    if ((r + c) % 2 === 0) cell.classList.add('white');
+                    else cell.classList.add('black');
+
+                    cell.id = `cell-${r}-${c}`;
+                    cell.onclick = () => toggleQueen(r, c);
+
+                    board.appendChild(cell);
+                }
+            }
+            container.appendChild(board);
+        }
+
+        function toggleQueen(r, c) {
+            const index = queens.findIndex(q => q.r === r && q.c === c);
+
+            if (index !== -1) {
+                queens.splice(index, 1);
+            } else {
+                if (queens.length < N) {
+                    queens.push({r, c});
+                } else {
+                    updateStatus(`Ai atins limita de ${N} regine! Șterge una pentru a muta.`, "msg-error");
+                    return;
+                }
+            }
+            updateBoardVisuals();
+        }
+
+        function updateBoardVisuals() {
+            // curatarea tablei
+            const cells = document.querySelectorAll('#interactive-board .cell');
+            cells.forEach(cell => {
+                cell.innerHTML = '';
+                cell.classList.remove('conflict');
+            });
+
+            let conflictsFound = false;
+
+           
+            queens.forEach(q1 => {
+                const cell = document.getElementById(`cell-${q1.r}-${q1.c}`);
+                cell.innerHTML = '<span class="queen">♛</span>';
+
+                let isAttacked = false;
+                queens.forEach(q2 => {
+                    if (q1 === q2) return;
+                    if (q1.r === q2.r || q1.c === q2.c || 
+                        Math.abs(q1.r - q2.r) === Math.abs(q1.c - q2.c)) {
+                        isAttacked = true;
+                        conflictsFound = true;
+                    }
+                });
+
+                if (isAttacked) {
+                    cell.classList.add('conflict');
+                }
+            });
+
+            checkWinCondition(conflictsFound);
+        }
+
+        function checkWinCondition(hasConflicts) {
+            //daca avem n regine si zero conflicte
+            if (queens.length === N && !hasConflicts) {
+                
+               
+                // Sortam reginele
+                let currentSolutionKey = queens
+                    .slice()
+                    .sort((a, b) => a.r - b.r)
+                    .map(q => `${q.r},${q.c}`)
+                    .join('|');
+
+                // Aici se verifica daca am mai gasit solutia
+                if (foundSolutions.has(currentSolutionKey)) {
+                    updateStatus("Ai găsit deja această soluție! Încearcă alta diferită.", "msg-warning");
+                } else {
+                    // E o soluție noua
+                    foundSolutions.add(currentSolutionKey);
+                    
+                    const total = totalSolutionsMap[N];
+                    const found = foundSolutions.size;
+                    
+                    if (found === total) {
+                         updateStatus(`Felicitari! Ai găsit TOATE cele ${found} soluții!`, "msg-success");
+                    } else {
+                        updateStatus(`BRAVO! ${found} / ${total} soluții corecte! Se resetează...`, "msg-success");
+                        
+                        // resetam tabla dupa 1.5s
+                        setTimeout(() => {
+                            resetBoardKeepScore();
+                        }, 1500);
+                    }
+                }
+
+            } else if (hasConflicts) {
+                updateStatus("Conflict! Reginele se atacă.", "msg-error");
+            } else {
+                updateScoreStatus(); // Afisarea scorului
+            }
+        }
+
+        // functia care reseteaza piesele, dar pastreaza scorul
+        function resetBoardKeepScore() {
+            queens = [];
+            updateBoardVisuals();
+            updateScoreStatus();
+        }
+
+        // Functie helper pentru textul standard
+        function updateScoreStatus() {
+            const total = totalSolutionsMap[N];
+            const found = foundSolutions.size;
+            updateStatus(`Soluții găsite: ${found} / ${total}. Plasează reginele.`, "");
+        }
+        // update status
+        function updateStatus(text, className) {
+            const el = document.getElementById('status');
+            el.innerText = text;
+            el.className = className || "";
+        }
+
+        window.onload = initGame;
+    </script>
+    <h3> Pentru a sterge o regina, apasa din nou pe ea!</h3>
+</body>
+
+</html>

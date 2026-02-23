@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema Damelor - Implementare</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <header>
+        <h5>Problema Damelor(Reginelor)</h5>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Problema Damelor</a></li>
+            <li><a href="implementare.html" class="active">Implementare</a></li>
+            <li><a href="tutorial.html">Tutorial</a></li>
+            <li><a href="interactiv.html">Interactiv</a></li>
+            <li><a href="joc.html">Joc</a></li>
+            <li><a href="test.html">Test</a></li>
+            <li><a href="statistici.html">Statistici</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-content">
+        <h1>Implementare (JavaScript)</h1>
+        <p>Mai jos este un exemplu de implementare a algoritmului de backtracking în JavaScript, similar cu cel folosit în secțiunea interactivă.</p>
+        <p>Funcția cheie este `solveNQueens()`, care încearcă să plaseze damele recursiv, coloană cu coloană.</p>
+        
+        <pre class="code-block"><code>
+// Funcția principală care inițiază rezolvarea
+function startSolving(N) {
+    // Creează o tablă goală (matrice N x N umplută cu 0)
+    let board = Array(N).fill(0).map(() => Array(N).fill(0));
+
+    if (solveNQueens(board, 0, N) === false) {
+        console.log("Nu există soluție");
+        return null;
+    }
+    
+    // Returnează tabla cu soluția
+    return board;
+}
+
+// Funcția recursivă de backtracking
+function solveNQueens(board, col, N) {
+    // Cazul de bază: Dacă am plasat dame pe toate coloanele, am terminat
+    if (col >= N) {
+        return true; // Am găsit o soluție
+    }
+
+    // Încearcă să plasezi o damă pe fiecare linie (row) din coloana curentă (col)
+    for (let i = 0; i < N; i++) {
+        // Verifică dacă este sigur să plasăm o damă la board[i][col]
+        if (isSafe(board, i, col, N)) {
+            
+            // Plasează dama
+            board[i][col] = 1;
+
+            // Apel recursiv pentru a plasa damele în coloana următoare
+            if (solveNQueens(board, col + 1, N) === true) {
+                return true;
+            }
+
+            // BACKTRACKING:
+            // Dacă plasarea damei aici nu a dus la o soluție,
+            // scoate dama (setează înapoi pe 0) și încearcă linia următoare.
+            board[i][col] = 0; 
+        }
+    }
+
+    // Dacă am încercat toate liniile din această coloană și niciuna nu a mers,
+    // înseamnă că nu putem rezolva pornind de la configurația anterioară.
+    return false;
+}
+
+// Funcția de verificare a siguranței
+function isSafe(board, row, col, N) {
+    let i, j;
+
+    // 1. Verifică linia (doar în stânga, pt că plasăm de la stânga la dreapta)
+    for (i = 0; i < col; i++) {
+        if (board[row][i] === 1) {
+            return false;
+        }
+    }
+
+    // 2. Verifică diagonala principală (stânga-sus)
+    for (i = row, j = col; i >= 0 && j >= 0; i--, j--) {
+        if (board[i][j] === 1) {
+            return false;
+        }
+    }
+
+    // 3. Verifică diagonala secundară (stânga-jos)
+    for (i = row, j = col; j >= 0 && i < N; i++, j--) {
+        if (board[i][j] === 1) {
+            return false;
+        }
+    }
+    
+    // Dacă a trecut toate testele, poziția este sigură
+    return true;
+}
+        </code></pre>
+    </div>
+
+</body>
+</html>
